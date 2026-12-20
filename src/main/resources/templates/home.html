@@ -1,0 +1,21 @@
+{#include base}
+
+<h2>Veicoli presenti</h2>
+
+<form method="get" action="/" class="ricerca">
+    <label for="data">Presenti nel giorno</label>
+    <input type="date" id="data" name="data" value="{data}">
+    <button type="submit">Cerca</button>
+    <a href="/">Mostra adesso</a>
+    <a class="bottone" href="/api/ingressi/excel?data={data}">Scarica Excel</a>
+</form>
+
+{#if errore}
+<p class="errore">{errore}</p>
+{#else if ingressi.isEmpty}
+<p>Nessun veicolo presente.</p>
+{#else}
+{#include tabella /}
+{/if}
+
+{/include}
