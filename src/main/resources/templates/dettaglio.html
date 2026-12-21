@@ -1,0 +1,31 @@
+{#include base}
+
+<h2>{i.veicolo.targa} - {i.veicolo.marca} {i.veicolo.modello}</h2>
+
+{#if errore}
+<p class="errore">{errore}</p>
+{/if}
+
+<p>Stato: <span class="stato {i.stato}">{i.stato.etichetta}</span></p>
+<p>Proprietario: {i.proprietario.nome} {i.proprietario.cognome}</p>
+<p>Telefono: {i.proprietario.telefono}</p>
+<p>Email: {i.proprietario.email ?: '-'}</p>
+<p>Ingresso: {i.dataIngresso.format('dd/MM/yyyy HH:mm')}</p>
+<p>Inizio lavorazione: {#if i.dataInizioLavorazione}{i.dataInizioLavorazione.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</p>
+<p>Fine lavorazione: {#if i.dataFineLavorazione}{i.dataFineLavorazione.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</p>
+<p>Ritiro: {#if i.dataRitiro}{i.dataRitiro.format('dd/MM/yyyy HH:mm')}{#else}-{/if}</p>
+
+{#if i.stato.successivo}
+<form method="post" action="/dettaglio/{i.id}/stato">
+    <input type="hidden" name="nuovo" value="{i.stato.successivo}">
+    <button type="submit">Passa a: {i.stato.successivo.etichetta}</button>
+</form>
+{/if}
+
+<h3>Note sui lavori</h3>
+<form method="post" action="/dettaglio/{i.id}/note" class="modulo">
+    <textarea name="note" rows="4" maxlength="1000">{i.note ?: ''}</textarea>
+    <button type="submit">Salva note</button>
+</form>
+
+{/include}
