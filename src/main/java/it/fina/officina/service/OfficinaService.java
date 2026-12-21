@@ -38,6 +38,10 @@ public class OfficinaService {
                 giorno.atStartOfDay(), giorno.plusDays(1).atStartOfDay());
     }
 
+    public List<Ingresso> cercaRitirati() {
+        return ingressoRepository.trovaRitirati();
+    }
+
     public List<Ingresso> cercaStorico(String targa) {
         return ingressoRepository.trovaPerTarga(pulisciTarga(targa));
     }

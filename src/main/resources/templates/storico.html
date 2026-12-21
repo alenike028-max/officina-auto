@@ -1,17 +1,28 @@
 {#include base}
 
-<h2>Storico di un veicolo</h2>
+<h2>Storico</h2>
 
 <form method="get" action="/storico" class="ricerca">
-    <label for="targa">Targa</label>
+    <label for="targa">Cerca per targa</label>
     <input type="text" id="targa" name="targa" value="{targa}" placeholder="AB123CD" required>
     <button type="submit">Cerca</button>
+    {#if targa}
+    <a href="/storico">Mostra tutti</a>
+    {/if}
 </form>
+
+{#if targa}
+<h3>Visite del veicolo {targa}</h3>
+{#else}
+<h3>Veicoli ritirati</h3>
+{/if}
 
 {#if !ingressi.isEmpty}
 {#include tabella /}
 {#else if targa}
 <p>Nessuna visita trovata per la targa {targa}.</p>
+{#else}
+<p>Nessun veicolo ritirato.</p>
 {/if}
 
 {/include}

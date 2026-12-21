@@ -21,6 +21,11 @@ public class IngressoRepository implements PanacheRepository<Ingresso> {
                 fineGiorno, inizioGiorno);
     }
 
+    // I veicoli gia' ritirati, dal piu' recente
+    public List<Ingresso> trovaRitirati() {
+        return list("stato = ?1 order by dataRitiro desc", StatoLavorazione.RITIRATO);
+    }
+
     public List<Ingresso> trovaPerTarga(String targa) {
         return list("veicolo.targa = ?1 order by dataIngresso desc", targa);
     }
