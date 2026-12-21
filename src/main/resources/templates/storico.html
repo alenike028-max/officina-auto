@@ -1,0 +1,17 @@
+{#include base}
+
+<h2>Storico di un veicolo</h2>
+
+<form method="get" action="/storico" class="ricerca">
+    <label for="targa">Targa</label>
+    <input type="text" id="targa" name="targa" value="{targa}" placeholder="AB123CD" required>
+    <button type="submit">Cerca</button>
+</form>
+
+{#if !ingressi.isEmpty}
+{#include tabella /}
+{#else if targa}
+<p>Nessuna visita trovata per la targa {targa}.</p>
+{/if}
+
+{/include}
